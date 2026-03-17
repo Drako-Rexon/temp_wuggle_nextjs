@@ -1,26 +1,45 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
-@theme inline {
+@theme {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-primary: var(--primary);
+  --color-accent: var(--accent);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+
+  --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui;
+  --font-mono: var(--font-geist-mono), ui-monospace, SFMono-Regular;
+}
+
+:root {
+  /* Light Mode - "Crisp & Clean" */
+  --background: #F9F8FD; /* Soft Lavender White */
+  --foreground: #120A21; /* Deep Violet Black */
+  --primary: #D1007E;    /* Vibrant Magenta (Stronger for light mode contrast) */
+  --accent: #7F00FF;     /* Electric Purple */
+  --card: #FFFFFF;       /* Pure White */
+  --card-foreground: #120A21;
 }
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+    /* Dark Mode - "Deep Void" */
+    --background: #05010D; /* Deep Cosmic Void (Very dark purple/black) */
+    --foreground: #FDFDFF; /* Starlight White */
+    --primary: #FF1AA3;    /* Neon Pink/Magenta (Glowing) */
+    --accent: #B833FF;     /* Bright Violet */
+    --card: #0F0518;       /* Darkened Void */
+    --card-foreground: #FDFDFF;
   }
 }
 
+@utility glass {
+  @apply bg-white/70 dark:bg-black/30 backdrop-blur-md border border-white/20 dark:border-white/10;
+}
+
 body {
-  background: var(--background);
+  background-color: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-sans);
 }
